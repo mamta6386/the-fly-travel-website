@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ================= ROOT ================= */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* THEME */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* ONLY POPPINS */
+  --font-sans: var(--font-poppins);
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ================= GLOBAL ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* ✅ prevents width overflow bugs */
+}
+
+/* BODY */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;     /* ✅ HARD horizontal lock */
+  overscroll-behavior-x: none;
+}
+
+/* BODY STYLE */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), sans-serif;
+  position: relative;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes planeIdle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.plane-idle {
+  animation: planeIdle 1.8s ease-in-out infinite;
+}
+
+/* ================= SCROLLBAR ================= */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
